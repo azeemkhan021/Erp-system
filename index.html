@@ -1,180 +1,165 @@
-
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Professional Saudi ERP & Fleet System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xero Style Professional Saudi ERP</title>
+    <!-- Standard CSS Stylesheet for Layout -->
     <style>
-        /* CSS Styling - Bina Internet Ke Chalne Ke Liye */
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; background-color: #f3f4f6; color: #333; }
-        header { background-color: #0f172a; color: white; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
-        .logo-area { display: flex; align-items: center; gap: 15px; }
-        .logo-box { background: white; padding: 5px; border-radius: 4px; font-weight: bold; color: #0f172a; border: 1px solid #ddd; display: inline-block; }
-        nav button { background-color: #334155; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; font-weight: 600; margin-left: 5px; }
-        nav button:hover { background-color: #475569; }
-        nav button.active { background-color: #2563eb; }
-        .main-container { max-width: 1200px; margin: 30px auto; padding: 0 20px; }
-        .tab-content { display: none; background: white; padding: 25px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border: 1px solid #e5e7eb; }
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; }
+        body { background-color: #f3f4f6; display: flex; flex-direction: column; min-h: 100vh; color: #333; }
+        header { background-color: #1e293b; color: white; padding: 15px 25px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .branding-zone { display: flex; align-items: center; gap: 15px; }
+        .logo-img { height: 45px; background: white; padding: 4px; border-radius: 6px; border: 1px solid #ddd; }
+        nav button { background-color: #475569; color: white; border: none; padding: 8px 16px; margin-left: 5px; border-radius: 4px; cursor: pointer; font-weight: 600; font-size: 13px; transition: 0.2s; }
+        nav button.active-tab { background-color: #0284c7; }
+        nav button.excel-btn { background-color: #16a34a; }
+        nav button:hover { opacity: 0.9; }
+        main { flex: 1; padding: 25px; max-width: 1200px; width: 100%; margin: 0 auto; }
+        .tab-content { background: white; padding: 25px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border: 1px solid #e5e7eb; display: none; }
         .tab-content.active { display: block; }
-        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-        .form-group { margin-bottom: 15px; }
-        .form-group label { display: block; font-size: 12px; font-weight: 600; text-transform: uppercase; color: #4b5563; margin-bottom: 5px; }
-        .form-group input, .form-group select { width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 4px; box-sizing: border-box; }
-        .btn-submit { background-color: #10b981; color: white; width: 100%; border: none; padding: 12px; font-weight: bold; border-radius: 4px; cursor: pointer; text-transform: uppercase; }
-        .btn-submit:hover { background-color: #059669; }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px; }
+        @media(max-width: 768px) { .form-grid { grid-template-columns: 1fr; } }
+        .input-group { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+        .input-group label { font-size: 12px; font-weight: 600; color: #4b5563; text-transform: uppercase; }
+        .input-group input, .input-group select { padding: 10px; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 14px; width: 100%; }
+        .btn-submit { background-color: #0284c7; color: white; padding: 12px; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; width: 100%; font-size: 14px; margin-top: 10px; }
         .alert-box { background-color: #fffbeb; border-left: 4px solid #f59e0b; padding: 15px; border-radius: 4px; margin-bottom: 20px; color: #b45309; font-size: 14px; }
+        .summary-box { background-color: #f8fafc; padding: 15px; border-radius: 6px; border: 1px solid #e2e8f0; font-family: monospace; font-size: 13px; line-height: 1.6; }
         table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 14px; }
-        th, td { padding: 12px; border: 1px solid #e5e7eb; text-align: left; }
-        th { background-color: #f9fafb; font-weight: 600; }
-        .badge-red { background-color: #fee2e2; color: #991b1b; padding: 4px 8px; border-radius: 4px; font-weight: bold; font-size: 11px; }
-        .badge-green { background-color: #d1fae5; color: #065f46; padding: 4px 8px; border-radius: 4px; font-weight: bold; font-size: 11px; }
-        .output-box { background-color: #1e293b; color: #38bdf8; padding: 15px; border-radius: 4px; font-family: monospace; font-size: 12px; overflow-x: auto; }
-        .text-center { text-align: center; }
+        th, td { padding: 12px; border: 1px solid #e2e8f0; text-align: left; }
+        th { background-color: #f1f5f9; color: #334155; }
+        .badge { padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: bold; }
+        .badge-red { background-color: #fee2e2; color: #b91c1c; }
+        .badge-green { background-color: #dcfce7; color: #15803d; }
     </style>
+    <!-- Trusted Online Libraries -->
+    <script src="https://cloudflare.com"></script>
+    <script src="https://cloudflare.com"></script>
 </head>
 <body>
 
-    <!-- 1. TOP HEADER NAVIGATION -->
+    <!-- NAV BAR BRANDING -->
     <header>
-        <div class="logo-area">
-            <div id="compLogo" class="logo-box">Al-Falah LOGO</div>
+        <div class="branding-zone">
+            <img id="logoOutput" src="https://placeholder.com" alt="Logo" class="logo-img">
             <div>
-                <h1 id="compName" style="margin:0; font-size: 18px;">Al-Falah Logistics LLC</h1>
-                <small id="compMeta" style="color: #94a3b8;">CR: 1010000000 | VAT: 300000000000003</small>
+                <h1 id="nameOutput" style="font-size: 18px;">My Enterprise ERP</h1>
+                <p id="detailsOutput" style="font-size: 12px; color: #94a3b8;">CR: Not Set | VAT: Not Set</p>
             </div>
         </div>
         <nav>
-            <button id="btn-dash" class="active" onclick="showTab('dash')">📊 Dashboard</button>
-            <button id="btn-fleet" onclick="showTab('fleet')">🚗 Fleet</button>
-            <button id="btn-acc" onclick="showTab('acc')">🧾 Accounting</button>
-            <button id="btn-set" onclick="showTab('set')">⚙️ Settings</button>
+            <button id="btn-dash" onclick="switchTab('dash')" class="active-tab">📊 Dashboard</button>
+            <button id="btn-fleet" onclick="switchTab('fleet')">🚗 Fleet Monitor</button>
+            <button id="btn-accounting" onclick="switchTab('accounting')">🧾 Accounting (PO/ZATCA)</button>
+            <button onclick="exportToExcel()" class="excel-btn">📥 Export Excel</button>
         </nav>
     </header>
 
-    <div class="main-container">
+    <!-- MAIN SYSTEM AREA -->
+    <main>
 
-        <!-- ALERT ZONE -->
-        <div class="alert-box">
-            <strong>🚨 Live System Alerts:</strong>
-            <div id="alertList" style="margin-top: 5px;">Checking system documents...</div>
-        </div>
-
-        <!-- ================= TAB 1: DASHBOARD ================= -->
+        <!-- 1. DASHBOARD & WHITELABEL SETTINGS -->
         <div id="tab-dash" class="tab-content active">
-            <h2>System Overview</h2>
-            <p>Welcome to your Whitelabel ERP Dashboard. Use the tabs above to manage your company entries.</p>
-            <div class="grid-2">
-                <div style="background: #eff6ff; padding: 20px; border-radius: 6px; border: 1px solid #bfdbfe;">
-                    <h3 style="margin:0; color:#1e40af;">Total Active Vehicles</h3>
-                    <p style="font-size: 32px; font-weight: bold; margin: 10px 0 0 0;">2</p>
+            <div class="alert-box">
+                <strong>🚨 Live Expiry Monitor:</strong>
+                <div id="expiryAlertsText" style="margin-top: 5px;">Checking system data...</div>
+            </div>
+            
+            <h2 style="font-size: 18px; border-b: 2px solid #ddd; padding-bottom: 8px; margin-bottom: 15px;">⚙️ Whitelabel Profile Settings (Xero Style)</h2>
+            <div class="form-grid">
+                <div class="input-group">
+                    <label>Company Legal Name</label>
+                    <input type="text" id="setupName" value="Al-Falah Logistics Saudi Arabia">
                 </div>
-                <div style="background: #ecfdf5; padding: 20px; border-radius: 6px; border: 1px solid #a7f3d0;">
-                    <h3 style="margin:0; color:#065f46;">Processed Invoices</h3>
-                    <p id="invoiceCount" style="font-size: 32px; font-weight: bold; margin: 10px 0 0 0;">0</p>
+                <div class="input-group">
+                    <label>Commercial Registration (CR) Number</label>
+                    <input type="text" id="setupCr" value="1010000000">
+                </div>
+                <div class="input-group">
+                    <label>Saudi Official VAT Number</label>
+                    <input type="text" id="setupVat" value="300000000000003">
+                </div>
+                <div class="input-group">
+                    <label>Company Physical Address</label>
+                    <input type="text" id="setupAddress" value="Olaya District, Riyadh, KSA">
+                </div>
+                <div class="input-group" style="grid-column: span 2;">
+                    <label>Branding Logo URL Link</label>
+                    <input type="text" id="setupLogo" value="https://placeholder.com">
                 </div>
             </div>
+            <button onclick="saveProfile()" class="btn-submit" style="background-color: #1e293b;">Save Company Profile Changes</button>
         </div>
 
-        <!-- ================= TAB 2: FLEET MANAGEMENT ================= -->
+        <!-- 2. FLEET MODULE -->
         <div id="tab-fleet" class="tab-content">
-            <h2>🚗 Fleet & Document Expiry Control</h2>
-            <p>List of vehicles and automatic Saudi government document status check (Istimara / Fahas / Tameen):</p>
+            <h2 style="font-size: 18px; margin-bottom: 15px;">🚗 Fleet Document Control Ledger</h2>
             <table>
                 <thead>
                     <tr>
-                        <th>Vehicle Plate</th>
-                        <th>Model</th>
-                        <th>Driver</th>
-                        <th>Document</th>
-                        <th>Expiry Date</th>
-                        <th>Status</th>
+                        <th>Vehicle Model & Plate</th>
+                        <th>Assigned Driver</th>
+                        <th>Document Type</th>
+                        <th>Expiry Date (Gregorian)</th>
+                        <th>Alert Status</th>
                     </tr>
                 </thead>
-                <tbody id="fleetTable">
-                    <!-- JS Rows -->
+                <tbody id="fleetTableRows">
+                    <!-- Dynamic Rows Hook -->
                 </tbody>
             </table>
         </div>
 
-        <!-- ================= TAB 3: ACCOUNTING & ZATCA ================= -->
-        <div id="tab-acc" class="tab-content">
-            <h2>🧾 Accounting: PO, GRN & ZATCA Invoice</h2>
-            <div class="grid-2">
-                <!-- Entry Form -->
-                <div style="background: #f9fafb; padding: 20px; border-radius: 6px; border: 1px solid #e5e7eb;">
-                    <h3 style="margin-top: 0;">Record New Purchase & GRN</h3>
-                    
-                    <div class="form-group">
-                        <label>PO Number</label>
-                        <input type="text" id="accPo" value="PO-2026-0001">
+        <!-- 3. ACCOUNTING MODULE -->
+        <div id="tab-accounting" class="tab-content">
+            <div class="form-grid" style="grid-template-columns: 1.2fr 0.8fr;">
+                
+                <!-- Invoice Form -->
+                <div style="background: #f8fafc; padding: 20px; border-radius: 6px; border: 1px solid #e2e8f0;">
+                    <h3 style="font-size: 16px; margin-bottom: 15px; color: #1e293b;">📝 Create New Purchase / Expense Invoice</h3>
+                    <div class="input-group">
+                        <label>Purchase Order (PO) Number</label>
+                        <input type="text" id="invoicePo" value="PO-2026-9901">
                     </div>
-                    <div class="form-group">
-                        <label>Link to Vehicle</label>
-                        <select id="accVehicle">
-                            <option value="ABC-1234">Mercedes Truck (ABC-1234)</option>
-                            <option value="XYZ-9999">Toyota Hilux (XYZ-9999)</option>
+                    <div class="input-group">
+                        <label>Allocate Cost to Vehicle</label>
+                        <select id="invoiceVehicle">
+                            <option value="Mercedes Actros (ABC-1234)">Mercedes Actros Heavy Truck (ABC-1234)</option>
+                            <option value="Toyota Hilux (XYZ-9999)">Toyota Hilux Pickup (XYZ-9999)</option>
                         </select>
                     </div>
-                    <div class="form-group">
-                        <label>Total Amount (Inc. 15% VAT)</label>
-                        <input type="number" id="accAmount" value="1150.00">
+                    <div class="input-group">
+                        <label>Item / Service Procured (GRN Status Automatically Passed)</label>
+                        <input type="text" id="invoiceItem" value="New Engine Tyres Replacement">
                     </div>
-                    <div class="form-group">
-                        <label>Payment Method</label>
-                        <select id="accMethod">
-                            <option value="Bank Transfer">Bank Transfer / Mada</option>
-                            <option value="Cash">Cash</option>
-                            <option value="Cheque">Cheque</option>
-                        </select>
-                    </div>
-                    
-                    <button class="btn-submit" onclick="submitTransaction()">Process Entry & Generate ZATCA QR</button>
-                </div>
-
-                <!-- Ledger & ZATCA Output -->
-                <div>
-                    <h3>ZATCA E-Invoice Output</h3>
-                    <div class="output-box" id="ledgerOutput">
-                        No transactions recorded yet. Fill the form and click process.
-                    </div>
-                    <div class="text-center" style="margin-top: 20px;">
-                        <div id="qrTextPlaceholder" style="background:#ddd; padding: 30px 10px; border-radius: 4px; font-weight: bold; font-size: 11px; word-break: break-all;">
-                            [ZATCA BASE64 QR STRING WILL APPEAR HERE]
+                    <div class="grid-cols" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                        <div class="input-group">
+                            <label>Payment Mode</label>
+                            <select id="invoiceMethod">
+                                <option value="Bank Transfer">Bank Transfer / Mada</option>
+                                <option value="Cash">Cash Ledger</option>
+                                <option value="Cheque">Cheque Order</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>Total Value (Before VAT - SAR)</label>
+                            <input type="number" id="invoiceAmount" value="2000">
                         </div>
                     </div>
+                    <button onclick="postInvoice()" class="btn-submit">Process GRN & Post ZATCA Invoice</button>
                 </div>
+
+                <!-- Live Output Screen -->
+                <div style="display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: 10px;">
+                    <h3 style="font-size: 15px; margin-bottom: 12px; font-weight: bold; width: 100%; text-align: center;">🛡️ Real-Time Double Entry Posting</h3>
+                    <div class="summary-box" id="postingSummary" style="width: 100%; margin-bottom: 15px;">
+                        No invoices posted in this session yet. Fill the form to process.
+                    </div>
+                    <!-- ZATCA QR Mounting Point -->
+                    <div id="qrcodeWrapper" style="padding: 10px; background: white; border: 1px solid #ccc; border-radius: 4px;"></div>
+                </div>
+
             </div>
         </div>
 
-        <!-- ================= TAB 4: SETTINGS (WHITELABEL) ================= -->
-        <div id="tab-set" class="tab-content">
-            <h2>⚙️ Whitelabel Settings (Company Profile)</h2>
-            <p>Change your company details here. It will update the entire system and invoices automatically.</p>
-            
-            <div style="max-width: 500px; background: #f9fafb; padding: 20px; border-radius: 6px; border: 1px solid #e5e7eb;">
-                <div class="form-group">
-                    <label>Company Name</label>
-                    <input type="text" id="setCompName" value="Al-Falah Logistics LLC">
-                </div>
-                <div class="form-group">
-                    <label>CR Number (Commercial Registration)</label>
-                    <input type="text" id="setCompCr" value="1010000000">
-                </div>
-                <div class="form-group">
-                    <label>Saudi VAT Number (15 digits)</label>
-                    <input type="text" id="setCompVat" value="300000000000003">
-                </div>
-                <div class="form-group">
-                    <label>Company Address</label>
-                    <input type="text" id="setCompAddr" value="Olaya District, Riyadh, KSA">
-                </div>
-                
-                <button class="btn-submit" style="background-color: #2563eb;" onclick="saveSettings()">Save Configuration</button>
-            </div>
-        </div>
-
-    </div>
-
-    <!-- ================= SYSTEM ENGINE (JAVASCRIPT) ================= -->
-    <script>
-        // System Databases
-        let erpData = {
